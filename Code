@@ -1,0 +1,36 @@
+import numpy as np
+
+def trace(x):
+  return x[0][0]+ x[1][1]+ x[2][2]
+def determinant(x):
+  return x[0][0]*x[1][1]- x[0][1]*x[1][0]
+def summinors(z):
+  total=0
+  minor=[]
+  minor.append(determinant([[z[1][1],z[1][2]],[z[2][1],z[2][2]]]))
+  minor.append(determinant([[z[0][0],z[0][2]],[z[2][0],z[2][2]]]))
+  minor.append(determinant([[z[0][0],z[0][1]],[z[1][0],z[1][1]]]))
+  for i in minor:
+    total+=i
+  return total
+def determinant3(x):
+  y=(x[0][0]*(x[1][1]*x[2][2]-x[2][1]*x[1][2]))
+  a=-(x[0][1]*(x[1][0]*x[2][2]-x[2][0]*x[1][2]))
+  b=(x[0][2]*(x[1][0]*x[2][1]-x[1][1]*x[2][0]))
+  deter= y+a+b
+  return deter
+
+def eigenvalues(c):
+  trac=trace(c)
+  sum=summinors(c)
+  determ=determinant3(c)
+  #characterstic equation of a matrice to find eigen values
+  #λ^3 +(−trace)×λ^2 +(sum_minors)×λ +(−det)=0  
+  coefficient=[1,-trac,sum,-determ]
+  roots= np.roots(coefficient)
+  return roots
+
+A=[[3,2,1],[1,1,1],[5,1,2]]
+B=[[6,-2,-1],[-2,-3,-1],[2,-1,3]]
+print("The eigenvalues for the first matrice are:",eigenvalues(A))
+print("The eigenvalues for the second matrice are:",eigenvalues(B))
